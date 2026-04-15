@@ -1,37 +1,40 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
 package ec.edu.espoch.empresa;
 
-/**
- *
- * @author GALO VILLAMAR
- */
 public class Auto {
-    
-    String platelicense;
-    String brand;
-    int capacitymax;
-    int baterylevel;
+
+    public String plateLicense;
+    public String brand;
+    public int capacityMax;
+    public int batteryLevel;
+    public String status;
 
     public Auto() {
     }
-    
-    
 
-    public Auto(String platelicense, String brand, int capacityMax, int baterylevel) {
-        this.platelicense = platelicense;
+    public Auto(String plateLicense, String brand, int capacityMax, String status) {
+        this.plateLicense = plateLicense;
         this.brand = brand;
-        this.capacitymax = capacityMax;
-        this.baterylevel = baterylevel;
+        this.capacityMax = capacityMax;
+        this.status = status;
+        this.batteryLevel = 100;
     }
-    
-    public void Imprimir(){
-         System.out.println("platelicense: " + platelicense);
-         System.out.println("brand: " + brand);
-         System.out.println("capacitymax: " + capacitymax);
-         System.out.println("baterylevel: " + baterylevel);
+
+    public void imprimir() {
+        System.out.println("Placa: " + plateLicense);
+        System.out.println("Marca: " + brand);
+        System.out.println("Capacidad máxima: " + capacityMax);
+        System.out.println("Batería: " + batteryLevel);
+        System.out.println("Estado: " + status);
     }
-    
+
+    public boolean puedeUsarse() {
+        return batteryLevel >= 70 && status.equals("IN OPERATION");
+    }
+
+    public void consumirBateria(int uso) {
+        batteryLevel -= uso;
+        if (batteryLevel < 0) {
+            batteryLevel = 0;
+        }
+    }
 }

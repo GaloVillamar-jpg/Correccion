@@ -1,37 +1,43 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
 package ec.edu.espoch.empresa;
 
-/**
- *
- * @author GALO VILLAMAR
- */
 public class Route {
-    
-    String date;
-    String distancetraveled;
-    String numberpack;
-    String timeestimated;
+
+    public String date;
+    public double distanceTraveled;
+    public int numberPackages;
+    public double timeEstimated;
+
+    // RELACIÓN
+    public Conductor conductor;
+    public Auto auto;
 
     public Route() {
     }
 
-    public Route(String date, String distancetraveled, String numberpack, String timeestimated) {
+    public Route(String date, double distanceTraveled, int numberPackages, double timeEstimated, Conductor conductor, Auto auto) {
         this.date = date;
-        this.distancetraveled = distancetraveled;
-        this.numberpack = numberpack;
-        this.timeestimated = timeestimated;
+        this.distanceTraveled = distanceTraveled;
+        this.numberPackages = numberPackages;
+        this.timeEstimated = timeEstimated;
+        this.conductor = conductor;
+        this.auto = auto;
     }
 
-    public void MostrarIp(){
-        
-        System.out.println("date: " + date);
-         System.out.println("distancetraveled: " + distancetraveled);
-         System.out.println("numberpack: " + numberpack);
-         System.out.println("timeestimated: " + timeestimated);
-        
+    public void mostrar() {
+        System.out.println("\n=== DATOS DE RUTA ===");
+        System.out.println("Fecha: " + date);
+        System.out.println("Distancia: " + distanceTraveled + " km");
+        System.out.println("Paquetes: " + numberPackages);
+        System.out.println("Tiempo: " + timeEstimated + " h");
+
+        System.out.println("\n--- Conductor ---");
+        conductor.mostrar();
+
+        System.out.println("\n--- Vehículo ---");
+        auto.imprimir();
     }
-    
+
+    public double velocidadPromedio() {
+        return distanceTraveled / timeEstimated;
+    }
 }
